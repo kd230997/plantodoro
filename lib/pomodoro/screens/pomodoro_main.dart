@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:plantodoro/pomodoro/controllers/pomodoro_timer.dart';
+import 'package:plantodoro/pomodoro/widgets/pomodoro/bottom_control.dart';
+
+import '../widgets/pomodoro/focus_chip.dart';
+import '../widgets/pomodoro/timer_display.dart';
+
+class PomodoroMain extends StatefulWidget {
+  const PomodoroMain({super.key});
+
+  @override
+  State<PomodoroMain> createState() => _PomodoroMainState();
+}
+
+class _PomodoroMainState extends State<PomodoroMain> {
+  late final PomodoroTimer timer;
+
+  @override
+  void initState() {
+    super.initState();
+    timer = PomodoroTimer();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: AnimatedBuilder(
+        animation: timer,
+        builder: (context, child) {
+          return Column(
+            children: [
+              SizedBox(height: 60),
+              Focuschip(timer: timer),
+              Expanded(
+                child: Center(child: TimerDisplay(timer: timer)),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 60),
+                child: BottomControl(timer: timer),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    timer.dispose();
+    super.dispose();
+  }
+}
