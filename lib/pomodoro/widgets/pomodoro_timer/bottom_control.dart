@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:plantodoro/pomodoro/controllers/pomodoro_timer.dart';
 import 'package:plantodoro/pomodoro/models/timer_state.dart';
 
-import '../buttons/bigger_button.dart';
-import '../buttons/button.dart';
+import '../shared/buttons/bigger_button.dart';
+import '../shared/buttons/button.dart';
 
 class BottomControl extends StatelessWidget {
   final PomodoroTimer timer;

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:plantodoro/pomodoro/controllers/pomodoro_timer.dart';
-import 'package:plantodoro/pomodoro/widgets/pomodoro/bottom_control.dart';
+import 'package:plantodoro/pomodoro/widgets/pomodoro_timer/bottom_control.dart';
 
-import '../widgets/pomodoro/focus_chip.dart';
-import '../widgets/pomodoro/timer_display.dart';
+import '../widgets/pomodoro_timer/focus_chip.dart';
+import '../widgets/pomodoro_timer/timer_display.dart';
 
 class PomodoroMain extends StatefulWidget {
   const PomodoroMain({super.key});
