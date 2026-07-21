@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:plantodoro/pomodoro/controllers/countdown_engine.dart';
+import 'package:plantodoro/pomodoro/controllers/settings_controller.dart';
 import 'package:plantodoro/pomodoro/models/pomodoro_session.dart';
 import 'package:plantodoro/pomodoro/models/pomodoro_settings.dart';
 import 'package:plantodoro/pomodoro/models/session_cycle.dart';
-import 'package:plantodoro/pomodoro/models/session_type.dart';
 import 'package:plantodoro/pomodoro/models/timer_event.dart';
 import 'package:plantodoro/pomodoro/models/timer_state.dart';
 
-const defaultSeconds = 25 * 60;
-
 class PomodoroTimer extends ChangeNotifier {
-  final PomodoroSettings settings;
+  final SettingsController _settingsController;
   late PomodoroSession _session;
   late Duration _remaining;
   late final SessionCycle _cycle;
@@ -20,20 +18,15 @@ class PomodoroTimer extends ChangeNotifier {
 
   TimerState _timerState = TimerState.idle;
 
-  PomodoroTimer({PomodoroSettings? settings, this.onEvent})
-    : settings = settings ?? const PomodoroSettings() {
-    _cycle = SessionCycle(settings: this.settings);
-    _session = PomodoroSession(
-      type: SessionType.focus,
-      duration: this.settings.focusDuration,
-    );
-
-    _remaining = _session.duration;
+  PomodoroTimer({required this._settingsController, this.onEvent}) {
+    _initialize();
+    _settingsController.addListener(_onSettingsChanged);
   }
 
   Duration get remaining => _remaining;
 
   TimerState get state => _timerState;
+  PomodoroSettings get settings => _settingsController.settings;
 
   String get minutes =>
       _remaining.inMinutes.remainder(60).toString().padLeft(2, '0');
@@ -48,6 +41,7 @@ class PomodoroTimer extends ChangeNotifier {
 
   @override
   void dispose() {
+    _settingsController.removeListener(_onSettingsChanged);
     _engine.dispose();
     super.dispose();
   }
@@ -88,7 +82,12 @@ class PomodoroTimer extends ChangeNotifier {
   }
 
   void stop() {
-    pause();
+    if (!_engine.isRunning) return;
+
+    _engine.stop();
+    _cycle.reset();
+    _setTimerState(TimerState.finished);
+    notifyListeners();
   }
 
   // Helper
@@ -103,9 +102,10 @@ class PomodoroTimer extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _setSession(PomodoroSession session) {
-    _session = session;
-    _remaining = session.duration;
+  void _initialize() {
+    _cycle = SessionCycle(settingsController: _settingsController);
+    _session = _cycle.firstSession();
+    _remaining = _session.duration;
   }
 
   void _setTimerState(TimerState value) {
@@ -135,5 +135,17 @@ class PomodoroTimer extends ChangeNotifier {
 
   void _emit(TimerEvent event) {
     onEvent?.call(event);
+  }
+
+  void _onSettingsChanged() {
+    if (isRunning) return;
+
+    _session = PomodoroSession(
+      type: _session.type,
+      duration: _cycle.durationFor(_session.type),
+    );
+    _remaining = _session.duration;
+
+    notifyListeners();
   }
 }

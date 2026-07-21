@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:plantodoro/core/constants/app_colors.dart';
+import 'package:plantodoro/core/constants/app_text_styles.dart';
 import 'package:plantodoro/pomodoro/controllers/settings_controller.dart';
 import 'package:plantodoro/pomodoro/widgets/settings/setting_number_tile.dart';
 import 'package:plantodoro/pomodoro/widgets/settings/setting_switch_tile.dart';
@@ -10,7 +12,11 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Settings")),
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text("Settings", style: AppTextStyles.heading),
+        backgroundColor: AppColors.background,
+      ),
       body: AnimatedBuilder(
         animation: controller,
         builder: (_, _) {
@@ -41,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
               SizedBox(height: 16),
               SettingNumberTile(
                 title: "Short break lenght",
-                value: s.focusDuration.inMinutes,
+                value: s.shortBreakDuration.inMinutes,
                 onIncrease: () => controller.updateShortBreakDuration(
                   s.shortBreakDuration.inMinutes + 1,
                 ),
@@ -52,7 +58,7 @@ class SettingsScreen extends StatelessWidget {
               SizedBox(height: 16),
               SettingNumberTile(
                 title: "Long break lenght",
-                value: s.focusDuration.inMinutes,
+                value: s.longBreakDuration.inMinutes,
                 onIncrease: () => controller.updateLongBreakDuration(
                   s.longBreakDuration.inMinutes + 1,
                 ),
@@ -74,7 +80,7 @@ class SettingsScreen extends StatelessWidget {
               SettingSwitchTile(
                 onChanged: controller.updateSoundEnabled,
                 title: "Sound",
-                value: s.autoStartFocus,
+                value: s.soundEnabled,
               ),
               SettingSwitchTile(
                 onChanged: controller.updateNotificationEnabled,

@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:plantodoro/pomodoro/controllers/pomodoro_timer.dart';
+import 'package:plantodoro/pomodoro/controllers/settings_controller.dart';
 import 'package:plantodoro/pomodoro/models/timer_state.dart';
+import 'package:plantodoro/pomodoro/screens/settings_screen.dart';
 
-import '../../../shared/widgets/buttons/bigger_button.dart';
-import '../../../shared/widgets/buttons/button.dart';
+import '../../../core/widgets/buttons/bigger_button.dart';
+import '../../../core/widgets/buttons/button.dart';
 
 class BottomControl extends StatelessWidget {
   final PomodoroTimer timer;
-  const BottomControl({super.key, required this.timer});
+  final SettingsController _settingsController;
+  const BottomControl({
+    super.key,
+    required this.timer,
+    required this._settingsController,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +39,18 @@ class BottomControl extends StatelessWidget {
         buttonIcon: Icons.restart_alt_sharp,
         onButtonClicked: timer.reset,
       ),
-      _ => Button(buttonIcon: Icons.more_horiz, onButtonClicked: null),
+      _ => Button(
+        buttonIcon: Icons.more_horiz,
+        onButtonClicked: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (context) =>
+                  SettingsScreen(controller: _settingsController),
+            ),
+          );
+        },
+      ),
     };
 
     /* 

@@ -15,29 +15,45 @@ class SettingNumberTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = const Color(0xFF14401D);
+
     return ListTile(
-      title: Text(title),
+      title: Text(title, style: TextStyle(color: textColor)),
       trailing: SizedBox(
-        width: 130,
+        width: 100,
         child: Row(
           children: [
             Expanded(
               child: Center(
                 child: Text(
                   value.toString(),
-                  style: const TextStyle(fontSize: 24),
+                  style: TextStyle(fontSize: 24, color: textColor),
                 ),
               ),
             ),
             Column(
               children: [
-                IconButton(
-                  onPressed: onIncrease,
-                  icon: const Icon(Icons.keyboard_arrow_up),
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(),
+                    iconSize: 18,
+                    onPressed: onIncrease,
+                    icon: Icon(Icons.keyboard_arrow_up, color: textColor),
+                  ),
                 ),
-                IconButton(
-                  onPressed: onDecrease,
-                  icon: const Icon(Icons.keyboard_arrow_down),
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: BoxConstraints(),
+                    iconSize: 18,
+                    onPressed: onDecrease,
+                    icon: Icon(Icons.keyboard_arrow_down),
+                  ),
                 ),
               ],
             ),
